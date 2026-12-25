@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Our Gallery | Nanyoni Charity Foundation Uganda</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Discover stories of hope and community transformation through Nanyoni Charity Foundation's outreach, education, clean water and empowerment programmes.">
+    <link rel="canonical" href="https://nanyonicharityfoundation.co.ug/Gallery.html">
+    <link rel="icon" href="img/Logo 1.png" type="image/png" sizes="48x48">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .gallery-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 11rem 0 6rem;
+            color: #fff;
+            background: linear-gradient(105deg, rgba(0, 29, 35, .94), rgba(0, 29, 35, .62)), url("img/carousel-2.jpg") center 42% / cover no-repeat;
+        }
+
+        .gallery-hero::after {
+            position: absolute;
+            right: -5rem;
+            bottom: -11rem;
+            width: 28rem;
+            height: 28rem;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .gallery-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            margin-bottom: 1rem;
+            color: #ffd7bf;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .gallery-hero h1 {
+            max-width: 760px;
+            color: #fff;
+            font-size: clamp(2.7rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        .gallery-hero p {
+            max-width: 620px;
+            color: rgba(255, 255, 255, .78);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        .gallery-intro {
+            max-width: 660px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-card {
+            overflow: hidden;
+            border: 1px solid rgba(0, 29, 35, .07);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 29, 35, .08);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(0, 29, 35, .14);
+        }
+
+        .gallery-photo {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            background: #e8eceb;
+            cursor: zoom-in;
+        }
+
+        .gallery-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            transition: transform .55s ease;
+        }
+
+        .gallery-photo:hover img,
+        .gallery-photo:focus-visible img {
+            transform: scale(1.06);
+        }
+
+        .gallery-photo::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(0, 29, 35, .3));
+            content: "";
+            pointer-events: none;
+        }
+
+        .gallery-zoom {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 1;
+            display: grid;
+            width: 2.5rem;
+            height: 2.5rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(0, 29, 35, .48);
+        }
+
+        .gallery-copy {
+            padding: 1.2rem 1.25rem 1.35rem;
+        }
+
+        .gallery-category {
+            display: block;
+            margin-bottom: .45rem;
+            color: var(--primary);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .gallery-copy h2 {
+            margin-bottom: .5rem;
+            color: var(--dark);
+            font-family: "Saira", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .gallery-copy p {
+            margin: 0;
+            color: #667276;
+            font-size: .92rem;
+            line-height: 1.65;
+        }
+
+        .gallery-lightbox[hidden] {
+            display: none;
+        }
+
+        .gallery-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            padding: 1.25rem;
+            place-items: center;
+            background: rgba(0, 15, 18, .94);
+        }
+
+        .lightbox-panel {
+            position: relative;
+            display: grid;
+            width: min(100%, 1050px);
+            max-height: 100%;
+            grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr);
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, .4);
+        }
+
+        .lightbox-image-wrap {
+            display: grid;
+            min-height: 300px;
+            max-height: min(78vh, 760px);
+            place-items: center;
+            background: #07191c;
+        }
+
+        .lightbox-image-wrap img {
+            display: block;
+            max-width: 100%;
+            max-height: min(78vh, 760px);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            align-self: end;
+            padding: 2rem 1.5rem;
+        }
+
+        .lightbox-caption h2 {
+            font-family: "Saira", sans-serif;
+            font-weight: 600;
+        }
+
+        .lightbox-caption p {
+            color: #667276;
+            line-height: 1.7;
+        }
+
+        .lightbox-count {
+            color: var(--primary);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .lightbox-control {
+            position: absolute;
+            z-index: 2;
+            display: grid;
+            width: 2.75rem;
+            height: 2.75rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .4);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(0, 29, 35, .65);
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .lightbox-control:hover {
+            transform: scale(1.06);
+            background: var(--primary);
+        }
+
+        .lightbox-close {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .lightbox-previous,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-previous:hover,
+        .lightbox-next:hover {
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .lightbox-previous {
+            left: 1rem;
+        }
+
+        .lightbox-next {
+            right: 1rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.1rem;
+            }
+
+            .lightbox-panel {
+                grid-template-columns: minmax(0, 1fr);
+                overflow-y: auto;
+            }
+
+            .lightbox-image-wrap {
+                max-height: 58vh;
+            }
+
+            .lightbox-image-wrap img {
+                max-height: 58vh;
+            }
+
+            .lightbox-caption {
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .gallery-hero {
+                padding: 9rem 0 4.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .gallery-copy {
+                padding: 1rem 1.1rem 1.2rem;
+            }
+
+            .gallery-lightbox {
+                padding: .65rem;
+            }
+
+            .lightbox-image-wrap {
+                min-height: 220px;
+            }
+
+            .lightbox-previous {
+                left: .5rem;
+            }
+
+            .lightbox-next {
+                right: .5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-card,
+            .gallery-photo img,
+            .lightbox-control {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid fixed-top px-0">
+        <div class="top-bar text-white-50 row gx-0 align-items-center d-none d-lg-flex">
+            <div class="col-lg-6 px-5 text-start">
+                <small><i class="fa fa-map-marker-alt me-2"></i>Busia, Uganda</small>
+                <small class="ms-4"><i class="fa fa-envelope me-2"></i>nanyonicharity@gmail.com</small>
+            </div>
+            <div class="col-lg-6 px-5 text-end">
+                <small>Follow us:</small>
+                <a class="text-white-50 ms-3" href="https://www.facebook.com/share/14Lgd3FgVPT/" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                <a class="text-white-50 ms-3" href="https://x.com/nanyonicharity?t=BZ5oZQwgonp1P8brYM5Vqg&s=09" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                <a class="text-white-50 ms-3" href="https://www.youtube.com/channel/UCN4mpVqYE8qvyZnmQ2QSRfA" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-dark py-lg-0 px-lg-5">
+            <a href="index.html" class="navbar-brand ms-4 ms-lg-0 d-flex align-items-center">
+                <img src="img/Logo 1.png" alt="Nanyoni Charity Foundation logo" style="height: 50px; margin-right: 10px;">
+                <span class="h4 fw-bold text-primary m-0">Nanyoni<span class="text-white"> Charity Foundation</span></span>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto p-4 p-lg-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="Gallery.html" class="nav-item nav-link active" aria-current="page">Gallery</a>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+                <div class="d-none d-lg-flex ms-2">
+                    <a href="payout.html" class="btn btn-outline-primary py-2 px-3">
+                        <span class="fw-bold">Donate Now</span>
+                        <span class="d-inline-flex btn-sm-square bg-white text-primary rounded-circle ms-2"><i class="fa fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <header class="gallery-hero">
+        <div class="container gallery-hero-content">
+            <span class="gallery-eyebrow"> Nanyoni Charity Foundation</span>
+            <h1 class="mb-3">Our Gallery</h1>
+            <p class="mb-4">Stories of Hope, Compassion and Community Transformation</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Our Gallery</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container-xxl py-5" aria-labelledby="gallery-heading">
+            <div class="container">
+                <div class="gallery-intro mx-auto text-center mb-5">
+                    <span class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">Our work in the community</span>
+                    <h2 class="display-6 mb-3" id="gallery-heading">Small acts. Lasting change.</h2>
+                    <p class="text-muted mb-0">Every photograph reflects the power of people coming together. Explore the programmes and community partnerships helping families build safer, healthier and more hopeful futures.</p>
+                </div>
+                <div class="gallery-grid">
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Clean Water, Healthier Communities">
+                            <img src="img/Gallery/image 16.png" alt="Community member drawing water from a local hand pump" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Clean water</span><h2>Clean Water, Healthier Communities</h2><p>Reliable access to safe water helps families protect their health and spend more time on the things that matter.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Wells That Bring Communities Together">
+                            <img src="img/Gallery/image 10.png" alt="Technician working on a community water well pump" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Water access</span><h2>Wells That Bring Communities Together</h2><p>Community water points make clean, dependable water closer to home for the families who need it most.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Safe Spaces for Vulnerable Families">
+                            <img src="img/Gallery/image 14.png" alt="A home in a green rural community" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Family support</span><h2>Safe Spaces for Vulnerable Families</h2><p>We stand alongside families facing hardship, helping connect them with safer shelter and a stronger sense of stability.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Housing Support and Dignity">
+                            <img src="img/courses-1.jpg" alt="A rural home in need of shelter and housing support" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Housing assistance</span><h2>Housing Support and Dignity</h2><p>Practical housing assistance can give people in need a safer place to rest, recover and plan for the future.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Food Shared with Care">
+                            <img src="img/Gallery/image 3.png" alt="Families and volunteers sharing a community meal" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Food support</span><h2>Food Shared with Care</h2><p>Nutritious meals bring comfort and energy to vulnerable families, while creating moments of connection.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View A Brighter Future for Every Child">
+                            <img src="img/Gallery/Image 1.png" alt="Children spending time together in their community" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Child welfare</span><h2>A Brighter Future for Every Child</h2><p>We support orphaned and disadvantaged children with care, encouragement and opportunities to thrive.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Learning Opens New Doors">
+                            <img src="img/about-1.jpg" alt="Students taking part in an outdoor learning session" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Education</span><h2>Learning Opens New Doors</h2><p>Educational support helps children build confidence, stay engaged in learning and shape their own futures.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View School Supplies for Students">
+                            <img src="img/carousel-1.jpg" alt="A student ready to learn at school" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">School readiness</span><h2>School Supplies for Students</h2><p>Essential learning materials help students participate in class and approach each school day ready to learn.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Care That Reaches the Community">
+                            <img src="img/Gallery/image 12.png" alt="Community outreach gathering with families and local volunteers" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Health outreach</span><h2>Care That Reaches the Community</h2><p>Community outreach creates welcoming spaces to share guidance, listen to local needs and connect people with care.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Compassionate Support for Every Person">
+                            <img src="img/Gallery/image 7.png" alt="A community member receiving support outdoors" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Wellbeing</span><h2>Compassionate Support for Every Person</h2><p>We work to help vulnerable people access the support and practical assistance they need to feel well and safe.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Women Supporting Women">
+                            <img src="img/Gallery/image 8.png" alt="Women and families attending a community gathering" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Women and families</span><h2>Women Supporting Women</h2><p>Encouragement and practical support help women and single mothers build secure, independent lives for their families.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Skills for a Stronger Future">
+                            <img src="img/Gallery/image 4.png" alt="Young person developing practical metalworking skills" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Youth empowerment</span><h2>Skills for a Stronger Future</h2><p>Hands-on skills development gives young people tools to pursue livelihoods and contribute to their communities.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Growing Together as a Community">
+                            <img src="img/Gallery/image 6.png" alt="A community-supported garden growing food crops" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Community development</span><h2>Growing Together as a Community</h2><p>Local projects such as community growing initiatives strengthen resilience and support more sustainable livelihoods.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Essentials for Everyday Life">
+                            <img src="img/Gallery/image 10.png" alt="Clean water containers ready for community use" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Essential supplies</span><h2>Essentials for Everyday Life</h2><p>From household essentials to clothing, timely support can make daily life safer and more manageable.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Care and Connection Across Generations">
+                            <img src="img/Gallery/image 9.png" alt="Community members taking part in a local support gathering" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Elder care</span><h2>Care and Connection Across Generations</h2><p>Visiting and listening to older neighbours helps ensure they feel valued, remembered and connected to their community.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Protecting the Environment We Share">
+                            <img src="img/Gallery/image 15.png" alt="A young tree growing in a rural landscape" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Environment</span><h2>Protecting the Environment We Share</h2><p>Environmental stewardship and tree planting help care for local landscapes and create a healthier future.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Healthier Homes Through Better Hygiene">
+                            <img src="img/Gallery/image 10.png" alt="Clean water containers prepared for safe household use" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Sanitation and hygiene</span><h2>Healthier Homes Through Better Hygiene</h2><p>Clean water access and practical hygiene support help families protect health at home and throughout the community.</p></div>
+                    </article>
+                    <article class="gallery-card">
+                        <button class="gallery-photo" type="button" aria-label="View Volunteers, United in Service">
+                            <img src="img/courses-2.jpg" alt="Volunteers and families gathered for a community programme" loading="lazy">
+                            <span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
+                        </button>
+                        <div class="gallery-copy"><span class="gallery-category">Community outreach</span><h2>Volunteers, United in Service</h2><p>Our volunteers bring care, time and local knowledge together to make outreach meaningful and responsive.</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    
+                    <p class="mb-3 d-flex align-items-center">
+                        <img src="img/Logo 1.png" alt="Nanyoni Charity Logo" style="height: 40px; margin-right: 10px;">
+                        <span class="fw-bold text-primary "><span class="text-color=white">Nanyoni</span> Charity Foundation</span>
+                    </p>
+                    <p>Supporting microfinance initiatives and skills training for sustainable livelihoods.</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square me-1" href="https://x.com/nanyonicharity?t=BZ5oZQwgonp1P8brYM5Vqg&s=09"arget="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square me-1" href="https://www.facebook.com/share/14Lgd3FgVPT/" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square me-1" href="https://www.youtube.com/channel/UCN4mpVqYE8qvyZnmQ2QSRfA" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-light mb-4">Address</h5>
+                    <p><i class="fa fa-map-marker-alt me-3"></i>P.O. BOX,240551 Busia <br>Uganda</br></p>
+                    <p><i class="fa fa-phone-alt me-10"></i>+256783066888<br> ....+256752677918</br></p>
+                    <p>
+                        <i class="fa fa-envelope me-3"></i>
+                        <a href="https://mail.google.com/mail/nanyonicharity@gmail.com?&compose=Hello Am interested Guide me" class="oone" target="_blank" rel="noopener">
+                            Nanyonicharity@gmail.com
+                        </a>
+                    </p>
+                </div>
+                
+				
+					 
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-light mb-4">Newsletter</h5>
+                    <p>Every contribution is a seed of hope that can grow into something life-changing..</p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                    <input id="newsletterEmail" class="form-control bg-transparent w-100 py-3 ps-4 pe-5" type="email" placeholder="Your email" required>
+                    <button type="button" id="newsletterSignupBtn" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    <div id="newsletterEmailError" style="color:red; font-size:0.9em; display:none; margin-top:5px;">Please enter a valid email.</div>
+                    <script>
+                        document.getElementById('newsletterSignupBtn').addEventListener('click', function() {
+                            var emailInput = document.getElementById('newsletterEmail');
+                            var emailError = document.getElementById('newsletterEmailError');
+                            var email = emailInput.value.trim();
+                            var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                            if (!email || !valid) {
+                                emailError.style.display = 'block';
+                                emailInput.focus();
+                            } else {
+                                emailError.style.display = 'none';
+                                // Open Gmail compose with recipient, subject, and body
+                                var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=nanyonicharity@gmail.com&su=Volunteer&body=I would like to volunteer with Nanyoni Charity Foundation Uganda. My email: ' + encodeURIComponent(email);
+                                window.open(gmailUrl, '_blank');
+                            }
+                        });
+                        document.getElementById('newsletterEmail').addEventListener('input', function() {
+                            document.getElementById('newsletterEmailError').style.display = 'none';
+                        });
+                    </script>
+                    <!-- Removed duplicate script for newsletter signup -->
+                    </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a href="#">Nanyonicharityfoundation.co.ug</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                        Designed By <a href="https://hussmax.github.io/elitewebsolutions/">Hussmax Tech</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxDescription" hidden>
+        <div class="lightbox-panel">
+            <button class="lightbox-control lightbox-close" type="button" aria-label="Close image viewer"><i class="fas fa-times"></i></button>
+            <button class="lightbox-control lightbox-previous" type="button" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+            <div class="lightbox-image-wrap"><img id="lightboxImage" src="" alt=""></div>
+            <button class="lightbox-control lightbox-next" type="button" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            <div class="lightbox-caption">
+                <span class="lightbox-count" id="lightboxCount"></span>
+                <h2 id="lightboxTitle"></h2>
+                <p id="lightboxDescription" class="mb-0"></p>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (function () {
+            var lightbox = document.getElementById("galleryLightbox");
+            var image = document.getElementById("lightboxImage");
+            var title = document.getElementById("lightboxTitle");
+            var description = document.getElementById("lightboxDescription");
+            var count = document.getElementById("lightboxCount");
+            var cards = Array.prototype.slice.call(document.querySelectorAll(".gallery-card"));
+            var closeButton = lightbox.querySelector(".lightbox-close");
+            var previousButton = lightbox.querySelector(".lightbox-previous");
+            var nextButton = lightbox.querySelector(".lightbox-next");
+            var activeIndex = 0;
+            var previouslyFocused = null;
+
+            function showImage(index) {
+                activeIndex = (index + cards.length) % cards.length;
+                var card = cards[activeIndex];
+                var cardImage = card.querySelector("img");
+                image.src = cardImage.src;
+                image.alt = cardImage.alt;
+                title.textContent = card.querySelector("h2").textContent;
+                description.textContent = card.querySelector(".gallery-copy p").textContent;
+                count.textContent = (activeIndex + 1) + " / " + cards.length;
+            }
+
+            function openLightbox(index) {
+                previouslyFocused = document.activeElement;
+                showImage(index);
+                lightbox.hidden = false;
+                document.body.style.overflow = "hidden";
+                closeButton.focus();
+            }
+
+            function closeLightbox() {
+                lightbox.hidden = true;
+                document.body.style.overflow = "";
+                if (previouslyFocused) {
+                    previouslyFocused.focus();
+                }
+            }
+
+            cards.forEach(function (card, index) {
+                card.querySelector(".gallery-photo").addEventListener("click", function () {
+                    openLightbox(index);
+                });
+            });
+
+            closeButton.addEventListener("click", closeLightbox);
+            previousButton.addEventListener("click", function () {
+                showImage(activeIndex - 1);
+            });
+            nextButton.addEventListener("click", function () {
+                showImage(activeIndex + 1);
+            });
+
+            lightbox.addEventListener("click", function (event) {
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (lightbox.hidden) {
+                    return;
+                }
+                if (event.key === "Escape") {
+                    closeLightbox();
+                } else if (event.key === "ArrowLeft") {
+                    showImage(activeIndex - 1);
+                } else if (event.key === "ArrowRight") {
+                    showImage(activeIndex + 1);
+                }
+            });
+        }());
+    </script>
+</body>
+
+</html>
